@@ -1,0 +1,573 @@
+﻿<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vánoční volejbalový turnaj | RG Otto Wichterleho Prostějov</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Fixní horní lišta -->
+    <header class="vt-header">
+        <div class="vt-container vt-header-inner">
+            <a href="#uvod" class="vt-brand">
+                <div class="vt-logo-badge">🏐</div>
+                <div class="vt-brand-text">
+                    <span class="vt-brand-main">VÁNOČNÍ TURNAJ</span>
+                    <span class="vt-brand-sub">RG Otto Wichterleho • Prostějov</span>
+                </div>
+            </a>
+
+            <button class="vt-hamburger" id="hamburgerBtn" aria-label="Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <nav class="vt-nav" id="navMenu">
+                <a href="#uvod" class="vt-nav-link">Úvod</a>
+                <a href="#skupiny" class="vt-nav-link">Skupiny & Výsledky</a>
+                <a href="#playoff" class="vt-nav-link">Semifinále & Finále</a>
+                <a href="#pravidla" class="vt-nav-link">Pravidla</a>
+                <a href="#hlasovani" class="vt-nav-link">Hlasování kostýmů</a>
+                <a href="#galerie" class="vt-nav-btn">📸 Fotky & Videa</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. ÚVOD (HERO SEKCE) -->
+    <main id="uvod" class="vt-hero">
+        <div class="vt-container vt-hero-grid">
+            <div class="vt-hero-left">
+                <span class="vt-pill">Pořádá 5.N • RG Otto Wichterleho Prostějov</span>
+                <h1 class="vt-title">Vánoční volejbalový turnaj <span class="vt-gold">22. 12.</span></h1>
+                <p class="vt-subtitle">
+                    Tradiční předvánoční turnaj tříd v tělocvičně RG Otto Wichterleho v Prostějově. Sleduj aktuální tabulky skupin, postup do finále i anonymní hlasování o nejlepší kostýmy!
+                </p>
+
+                <div class="vt-hero-actions">
+                    <a href="#skupiny" class="vt-btn vt-btn-primary">Skupiny & Výsledky</a>
+                    <a href="#hlasovani" class="vt-btn vt-btn-outline">Hlasovat o kostýmech</a>
+                </div>
+            </div>
+
+            <!-- Harmonogram dne -->
+            <div class="vt-hero-right">
+                <div class="vt-card vt-summary-card">
+                    <div class="vt-card-header">
+                        <span class="vt-pill">Harmonogram dne</span>
+                        <span class="vt-date-tag">Úterý 22. 12.</span>
+                    </div>
+
+                    <div class="vt-timeline">
+                        <div class="vt-time-item">
+                            <span class="vt-time-badge">1.–2. hod</span>
+                            <div>
+                                <strong>1. základní skupina</strong>
+                                <p>5.N, 1.N, 2.V, 3.N</p>
+                            </div>
+                        </div>
+
+                        <div class="vt-time-item">
+                            <span class="vt-time-badge">3.–4. hod</span>
+                            <div>
+                                <strong>2. základní skupina</strong>
+                                <p>4.N, 2.N, 1.V, 3.V</p>
+                            </div>
+                        </div>
+
+                        <div class="vt-time-item highlight">
+                            <span class="vt-time-badge gold">5.–6. hod</span>
+                            <div>
+                                <strong>Semifinále & Finále</strong>
+                                <p>Postupují 2 nejlepší týmy z každé skupiny</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 2. HLAVNÍ ČÁST: ZÁKLADNÍ SKUPINY, TABULKY A ZÁPASY -->
+    <section id="skupiny" class="vt-section">
+        <div class="vt-container">
+            <div class="vt-section-head">
+                <span class="vt-pill">1.–4. vyučovací hodina</span>
+                <h2>Skupiny, tabulky & zápasy</h2>
+                <p>Zeleně označené <strong>2 nejlepší týmy</strong> z každé skupiny postupují do semifinále.</p>
+            </div>
+
+            <div class="vt-groups-grid">
+                <!-- 1. SKUPINA -->
+                <div class="vt-card vt-group-card">
+                    <div class="vt-group-top">
+                        <div>
+                            <h3>1. skupina</h3>
+                            <span class="vt-group-teams-sub">5.N • 1.N • 2.V • 3.N</span>
+                        </div>
+                        <span class="vt-hour-badge">1.–2. hod</span>
+                    </div>
+
+                    <div class="vt-block-label">Aktuální tabulka</div>
+                    <div class="vt-standings" id="standingsGroup1"></div>
+
+                    <div class="vt-block-label">Rozpis a výsledky zápasů</div>
+                    <div class="vt-matches-list" id="matchesGroup1"></div>
+
+                    <div class="vt-group-footer">✓ Postupují 2 nejlepší týmy do semifinále</div>
+                </div>
+
+                <!-- 2. SKUPINA -->
+                <div class="vt-card vt-group-card">
+                    <div class="vt-group-top">
+                        <div>
+                            <h3>2. skupina</h3>
+                            <span class="vt-group-teams-sub">4.N • 2.N • 1.V • 3.V</span>
+                        </div>
+                        <span class="vt-hour-badge">3.–4. hod</span>
+                    </div>
+
+                    <div class="vt-block-label">Aktuální tabulka</div>
+                    <div class="vt-standings" id="standingsGroup2"></div>
+
+                    <div class="vt-block-label">Rozpis a výsledky zápasů</div>
+                    <div class="vt-matches-list" id="matchesGroup2"></div>
+
+                    <div class="vt-group-footer">✓ Postupují 2 nejlepší týmy do semifinále</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PLAY-OFF: SEMIFINÁLE A FINÁLE -->
+    <section id="playoff" class="vt-section">
+        <div class="vt-container">
+            <div class="vt-section-head">
+                <span class="vt-pill">5.–6. vyučovací hodina</span>
+                <h2>Semifinále & Finále</h2>
+                <p>Vyřazovací boje o celkového vítěze Vánočního turnaje.</p>
+            </div>
+
+            <div class="vt-playoff-grid" id="playoffContainer"></div>
+        </div>
+    </section>
+
+    <!-- 4. DŮLEŽITÉ INFORMACE A PRAVIDLA -->
+    <section id="pravidla" class="vt-section">
+        <div class="vt-container">
+            <div class="vt-section-head">
+                <span class="vt-pill">Pro hráče i publikum</span>
+                <h2>Informace & Pravidla</h2>
+            </div>
+
+            <div class="vt-info-grid">
+                <div class="vt-card vt-info-card">
+                    <div class="vt-info-icon">📅</div>
+                    <h3>Kdy se hraje</h3>
+                    <p>Turnaj proběhne v <strong>úterý 22. 12.</strong> od 1. do 6. vyučovací hodiny. Semifinále a finále startuje v 5. hodině.</p>
+                </div>
+
+                <div class="vt-card vt-info-card">
+                    <div class="vt-info-icon">👥</div>
+                    <h3>6 hráčů (min. 2 holky)</h3>
+                    <p>Na hřišti je vždy <strong>6 hráčů</strong> z jedné třídy. Po celou dobu zápasu musí být v poli <strong>minimálně 2 holky</strong>.</p>
+                </div>
+
+                <div class="vt-card vt-info-card">
+                    <div class="vt-info-icon">🏆</div>
+                    <h3>Postup ze skupin</h3>
+                    <p>Ze 1. i 2. skupiny postupují <strong>2 nejlepší týmy</strong> do vyřazovacích bojů o celkové prvenství.</p>
+                </div>
+
+                <div class="vt-card vt-info-card">
+                    <div class="vt-info-icon">🎅</div>
+                    <h3>Soutěž o kostýmy</h3>
+                    <p>Vyhlašujeme <strong>nejlepší kostýmy na hřišti i v hledišti</strong> a speciální cenu za <strong>nejlepší učitelský kostým</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 5. ANONYMNÍ HLASOVÁNÍ O NEJLEPŠÍ KOSTÝMY (PŘED FOTKAMI) -->
+    <section id="hlasovani" class="vt-section">
+        <div class="vt-container">
+            <div class="vt-section-head">
+                <span class="vt-pill">Anonymní anketa</span>
+                <h2>Hlasování o nejlepší kostýmy</h2>
+                <p>Hlasování je 100% anonymní. Vyber třídu v obou kategoriích!</p>
+            </div>
+
+            <div class="vt-voting-grid">
+                <!-- KATEGORIE 1: KOSTÝMY HRÁČŮ A V HLEDIŠTI -->
+                <div class="vt-card vt-vote-box">
+                    <div class="vt-vote-header">
+                        <span class="vt-vote-badge">1. kategorie</span>
+                        <h3>🏐 Nejlepší kostýmy hráčů (i v hledišti)</h3>
+                        <p>Která třída má nejlepší masky na hřišti a v publiku?</p>
+                    </div>
+                    <div id="playersVoteList" class="vt-vote-list"></div>
+                </div>
+
+                <!-- KATEGORIE 2: UČITELSKÝ KOSTÝM PODLE TŘÍDY -->
+                <div class="vt-card vt-vote-box">
+                    <div class="vt-vote-header">
+                        <span class="vt-vote-badge gold">2. kategorie</span>
+                        <h3>🎓 Nejlepší učitelský kostým (třída)</h3>
+                        <p>Hlasuj, které třídě / učiteli třídy patří nejlepší maska!</p>
+                    </div>
+                    <div id="teachersVoteList" class="vt-vote-list"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOTKY & VIDEA AŽ NA ÚPLNÉM KONCI (3 FOTKY + 3 VIDEA) -->
+    <section id="galerie" class="vt-section">
+        <div class="vt-container">
+            <div class="vt-section-head">
+                <span class="vt-pill">Zákulisí & Tým 5.N</span>
+                <h2>Fotky & videa z příprav</h2>
+                <p>Momentky a videa z příprav na vánoční turnaj 22. 12.</p>
+            </div>
+
+            <!-- 3 VYBRANÉ FOTKY -->
+            <div class="vt-gallery-grid">
+                <div class="vt-card vt-photo-card">
+                    <div class="vt-photo-wrap">
+                        <img src="obr/volejbal2.png" alt="Večerní pohoda po tréninku" loading="lazy">
+                    </div>
+                    <div class="vt-photo-caption">
+                        <strong>Teambuilding</strong>
+                        <span>Strategická porada mimo hřiště</span>
+                    </div>
+                </div>
+
+                <div class="vt-card vt-photo-card">
+                    <div class="vt-photo-wrap">
+                        <img src="obr/volejbal3.png" alt="Dětská hračka u tabule" loading="lazy">
+                    </div>
+                    <div class="vt-photo-caption">
+                        <strong>Dětská hračka</strong>
+                        <span>Matematický výpočet vítězství</span>
+                    </div>
+                </div>
+
+                <div class="vt-card vt-photo-card">
+                    <div class="vt-photo-wrap">
+                        <img src="obr/volejbal6.png" alt="Pořadatelé 5.N ve třídě" loading="lazy">
+                    </div>
+                    <div class="vt-photo-caption">
+                        <strong>Pořadatelé 5.N</strong>
+                        <span>Tým, který to celé dává dohromady</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 VIDEA -->
+            <div class="vt-videos-head">
+                <h3>🎥 Videa z akce</h3>
+            </div>
+
+            <div class="vt-videos-grid">
+                <div class="vt-card vt-photo-card">
+                    <div class="vt-video-wrap">
+                        <video src="obr/volejbal1.mp4" controls playsinline preload="metadata"></video>
+                    </div>
+                    <div class="vt-photo-caption">
+                        <strong>Vánoční předpověď</strong>
+                        <span>Studená fronta míří přímo do tělocvičny</span>
+                    </div>
+                </div>
+
+                <div class="vt-card vt-photo-card">
+                    <div class="vt-video-wrap">
+                        <video src="obr/volejbal2.mp4" controls playsinline preload="metadata"></video>
+                    </div>
+                    <div class="vt-photo-caption">
+                        <strong>Taneční rozcvička</strong>
+                        <span>Trénink vítězných oslav</span>
+                    </div>
+                </div>
+
+                <div class="vt-card vt-photo-card">
+                    <div class="vt-video-wrap">
+                        <video src="obr/volejbal3.mp4" controls playsinline preload="metadata"></video>
+                    </div>
+                    <div class="vt-photo-caption">
+                        <strong>V gala na finále</strong>
+                        <span>Stylový nástup na palubovku</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patička -->
+    <footer class="vt-footer">
+        <div class="vt-container">
+            <p>© 2026 <strong>Vánoční volejbalový turnaj • RG Otto Wichterleho Prostějov</strong> | Pořádá 5.N</p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         ZDE SE DOPISUJÍ VÝSLEDKY (UPRAV NA MOBILU V GITHUBU -> COMMIT)
+         Jakmile doplníš čísla místo null (např. s1: 15, s2: 11),
+         tabulky 1. i 2. skupiny se samy automaticky spočítají a seřadí!
+         ===================================================================== -->
+    <script>
+        const TURNAJ_DATA = {
+            // 1. SKUPINA (1.–2. hodina): 5.N, 1.N, 2.V, 3.N
+            skupina1: [
+                { t1: "5.N", t2: "1.N", s1: null, s2: null },
+                { t1: "2.V", t2: "3.N", s1: null, s2: null },
+                { t1: "5.N", t2: "2.V", s1: null, s2: null },
+                { t1: "1.N", t2: "3.N", s1: null, s2: null },
+                { t1: "5.N", t2: "3.N", s1: null, s2: null },
+                { t1: "1.N", t2: "2.V", s1: null, s2: null }
+            ],
+
+            // 2. SKUPINA (3.–4. hodina): 4.N, 2.N, 1.V, 3.V
+            skupina2: [
+                { t1: "4.N", t2: "2.N", s1: null, s2: null },
+                { t1: "1.V", t2: "3.V", s1: null, s2: null },
+                { t1: "4.N", t2: "1.V", s1: null, s2: null },
+                { t1: "2.N", t2: "3.V", s1: null, s2: null },
+                { t1: "4.N", t2: "3.V", s1: null, s2: null },
+                { t1: "2.N", t2: "1.V", s1: null, s2: null }
+            ],
+
+            // PLAY-OFF (5.–6. hodina): Semifinále & Finále
+            playoff: [
+                { nazev: "1. Semifinále", hodina: "5. hodina", t1: "1. ze 1. skupiny", t2: "2. ze 2. skupiny", s1: null, s2: null, finale: false },
+                { nazev: "2. Semifinále", hodina: "5. hodina", t1: "1. ze 2. skupiny", t2: "2. ze 1. skupiny", s1: null, s2: null, finale: false },
+                { nazev: "🏆 VELKÉ FINÁLE", hodina: "6. hodina", t1: "Vítěz 1. SF", t2: "Vítěz 2. SF", s1: null, s2: null, finale: true }
+            ]
+        };
+        // =====================================================================
+        // KONEC ZÓNY PRO DOPISOVÁNÍ VÝSLEDKŮ (DÁLE UŽ NIC NEMĚŇ)
+        // =====================================================================
+        // 1. Mobilní hamburger menu
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.vt-nav-link, .vt-nav-btn').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerBtn.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // 2. Automatický výpočet tabulek a vykreslení zápasů
+        function renderGroup(teams, matches, standingsId, matchesId) {
+            const stats = {};
+            teams.forEach(t => {
+                stats[t] = { name: t, played: 0, won: 0, lost: 0, ptsFor: 0, ptsAgainst: 0, points: 0 };
+            });
+
+            const matchesBox = document.getElementById(matchesId);
+            matchesBox.innerHTML = '';
+
+            matches.forEach(m => {
+                const played = m.s1 !== null && m.s2 !== null;
+                if (played && stats[m.t1] && stats[m.t2]) {
+                    stats[m.t1].played++;
+                    stats[m.t2].played++;
+                    stats[m.t1].ptsFor += m.s1;
+                    stats[m.t1].ptsAgainst += m.s2;
+                    stats[m.t2].ptsFor += m.s2;
+                    stats[m.t2].ptsAgainst += m.s1;
+
+                    if (m.s1 > m.s2) {
+                        stats[m.t1].won++;
+                        stats[m.t1].points += 2;
+                        stats[m.t2].lost++;
+                    } else if (m.s2 > m.s1) {
+                        stats[m.t2].won++;
+                        stats[m.t2].points += 2;
+                        stats[m.t1].lost++;
+                    } else {
+                        stats[m.t1].points += 1;
+                        stats[m.t2].points += 1;
+                    }
+                }
+
+                const scoreText = played ? `${m.s1} : ${m.s2}` : '— : —';
+                const row = document.createElement('div');
+                row.className = `vt-match-item ${played ? 'is-played' : ''}`;
+                row.innerHTML = `
+                    <span class="vt-m-team left ${played && m.s1 > m.s2 ? 'winner' : ''}">${m.t1}</span>
+                    <span class="vt-m-score">${scoreText}</span>
+                    <span class="vt-m-team right ${played && m.s2 > m.s1 ? 'winner' : ''}">${m.t2}</span>
+                `;
+                matchesBox.appendChild(row);
+            });
+
+            const sorted = Object.values(stats).sort((a, b) => {
+                if (b.points !== a.points) return b.points - a.points;
+                const diffA = a.ptsFor - a.ptsAgainst;
+                const diffB = b.ptsFor - b.ptsAgainst;
+                if (diffB !== diffA) return diffB - diffA;
+                return b.ptsFor - a.ptsFor;
+            });
+
+            const standingsBox = document.getElementById(standingsId);
+            standingsBox.innerHTML = `
+                <table class="vt-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Třída</th>
+                            <th>Z</th>
+                            <th>Skóre</th>
+                            <th>Body</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${sorted.map((t, idx) => `
+                            <tr class="${idx < 2 ? 'advancing' : ''}">
+                                <td>${idx + 1}.</td>
+                                <td><strong>${t.name}</strong></td>
+                                <td>${t.played}</td>
+                                <td>${t.ptsFor}:${t.ptsAgainst}</td>
+                                <td class="vt-pts">${t.points}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function renderPlayoff() {
+            const box = document.getElementById('playoffContainer');
+            box.innerHTML = '';
+
+            TURNAJ_DATA.playoff.forEach(p => {
+                const played = p.s1 !== null && p.s2 !== null;
+                const card = document.createElement('div');
+                card.className = `vt-card vt-po-card ${p.finale ? 'is-final' : ''}`;
+                card.innerHTML = `
+                    <div class="vt-po-top">
+                        <span class="vt-po-title">${p.nazev}</span>
+                        <span class="vt-hour-badge">${p.hodina}</span>
+                    </div>
+                    <div class="vt-po-row ${played && p.s1 > p.s2 ? 'winner' : ''}">
+                        <span>${p.t1}</span>
+                        <strong>${played ? p.s1 : '—'}</strong>
+                    </div>
+                    <div class="vt-po-row ${played && p.s2 > p.s1 ? 'winner' : ''}">
+                        <span>${p.t2}</span>
+                        <strong>${played ? p.s2 : '—'}</strong>
+                    </div>
+                `;
+                box.appendChild(card);
+            });
+        }
+
+        renderGroup(["5.N", "1.N", "2.V", "3.N"], TURNAJ_DATA.skupina1, "standingsGroup1", "matchesGroup1");
+        renderGroup(["4.N", "2.N", "1.V", "3.V"], TURNAJ_DATA.skupina2, "standingsGroup2", "matchesGroup2");
+        renderPlayoff();
+
+        // 3. Anonymní hlasování rozdělené čistě podle tříd
+        const KEY_PLAYERS = 'rgow_anon_players_v4';
+        const KEY_TEACHERS = 'rgow_anon_teachers_v4';
+        const KEY_MY_VOTES = 'rgow_anon_myvotes_v4';
+
+        const classesPlayers = [
+            { id: 'p_5n', label: 'Třída 5.N', votes: 0 },
+            { id: 'p_4n', label: 'Třída 4.N', votes: 0 },
+            { id: 'p_3n', label: 'Třída 3.N', votes: 0 },
+            { id: 'p_3v', label: 'Třída 3.V', votes: 0 },
+            { id: 'p_2n', label: 'Třída 2.N', votes: 0 },
+            { id: 'p_2v', label: 'Třída 2.V', votes: 0 },
+            { id: 'p_1n', label: 'Třída 1.N', votes: 0 },
+            { id: 'p_1v', label: 'Třída 1.V', votes: 0 }
+        ];
+
+        const classesTeachers = [
+            { id: 't_5n', label: 'Třída 5.N (učitel)', votes: 0 },
+            { id: 't_4n', label: 'Třída 4.N (učitel)', votes: 0 },
+            { id: 't_3n', label: 'Třída 3.N (učitel)', votes: 0 },
+            { id: 't_3v', label: 'Třída 3.V (učitel)', votes: 0 },
+            { id: 't_2n', label: 'Třída 2.N (učitel)', votes: 0 },
+            { id: 't_2v', label: 'Třída 2.V (učitel)', votes: 0 },
+            { id: 't_1n', label: 'Třída 1.N (učitel)', votes: 0 },
+            { id: 't_1v', label: 'Třída 1.V (učitel)', votes: 0 }
+        ];
+
+        let playerData = JSON.parse(localStorage.getItem(KEY_PLAYERS)) || classesPlayers;
+        let teacherData = JSON.parse(localStorage.getItem(KEY_TEACHERS)) || classesTeachers;
+        let myVotes = JSON.parse(localStorage.getItem(KEY_MY_VOTES)) || { player: null, teacher: null };
+
+        function saveVotes() {
+            localStorage.setItem(KEY_PLAYERS, JSON.stringify(playerData));
+            localStorage.setItem(KEY_TEACHERS, JSON.stringify(teacherData));
+            localStorage.setItem(KEY_MY_VOTES, JSON.stringify(myVotes));
+        }
+
+        function renderList(items, containerId, catKey) {
+            const box = document.getElementById(containerId);
+            box.innerHTML = '';
+
+            const sorted = [...items].sort((a, b) => b.votes - a.votes);
+            const total = sorted.reduce((acc, item) => acc + item.votes, 0);
+
+            sorted.forEach((item, idx) => {
+                const pct = total > 0 ? Math.round((item.votes / total) * 100) : 0;
+                const isMine = myVotes[catKey] === item.id;
+                const isLeading = idx === 0 && item.votes > 0;
+
+                const el = document.createElement('div');
+                el.className = `vt-vote-item ${isMine ? 'selected' : ''}`;
+
+                el.innerHTML = `
+                    <div class="vt-vote-row-top">
+                        <div class="vt-vote-title">
+                            <span class="vt-rank">${isLeading ? '👑' : idx + 1 + '.'}</span>
+                            <span>${item.label}</span>
+                        </div>
+                        <span class="vt-vote-stats">${item.votes} hl. (${pct} %)</span>
+                    </div>
+                    <div class="vt-bar-bg">
+                        <div class="vt-bar-fill" style="width: ${pct}%"></div>
+                    </div>
+                    <button type="button" class="vt-vote-btn ${isMine ? 'voted' : ''}">
+                        ${isMine ? '✓ Tvůj anonymní hlas' : 'Hlasovat anonymně'}
+                    </button>
+                `;
+
+                el.querySelector('.vt-vote-btn').addEventListener('click', () => {
+                    if (myVotes[catKey] === item.id) return;
+
+                    if (myVotes[catKey]) {
+                        const old = items.find(x => x.id === myVotes[catKey]);
+                        if (old && old.votes > 0) old.votes--;
+                    }
+
+                    item.votes++;
+                    myVotes[catKey] = item.id;
+                    saveVotes();
+                    renderAllVotes();
+                });
+
+                box.appendChild(el);
+            });
+        }
+
+        function renderAllVotes() {
+            renderList(playerData, 'playersVoteList', 'player');
+            renderList(teacherData, 'teachersVoteList', 'teacher');
+        }
+
+        renderAllVotes();
+    </script>
+</body>
+</html>
